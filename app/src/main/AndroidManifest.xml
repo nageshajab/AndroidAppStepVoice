@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Required for step counter sensor on Android 10+ and health FGS on Android 14+ -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
-    <!-- Required for Foreground Services -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <!-- Required specifically for health foregroundServiceType on Android 14+ -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
-    <!-- Required to show the persistent service notification on Android 13+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Required on Android 11+ so TextToSpeech can discover installed voice engines -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -32,7 +27,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Foreground service declared with type 'health' for step tracking -->
         <service
             android:name=".StepVoiceService"
             android:enabled="true"
