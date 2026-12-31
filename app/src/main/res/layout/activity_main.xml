@@ -2,82 +2,165 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:background="#FAFAFA">
 
-    <!-- Always visible heading -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Step Voice Announcer"
-        android:textSize="22sp"
-        android:textStyle="bold" />
-
-    <!-- Screen 1: Setup (visible initially) -->
-    <LinearLayout
-        android:id="@+id/layoutSetup"
+    <!-- Main Content Area -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:visibility="visible">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="24dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Announce every N steps:" />
-
-        <EditText
-            android:id="@+id/etInterval"
-            android:layout_width="160dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+        <!-- HOME PAGE: Heading + Steps walked only -->
+        <LinearLayout
+            android:id="@+id/pageHome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:gravity="center"
-            android:hint="e.g. 500"
-            android:inputType="number"
-            android:text="500" />
+            android:orientation="vertical"
+            android:visibility="visible">
 
-        <Button
-            android:id="@+id/btnStart"
-            android:layout_width="200dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Start Walk" />
-    </LinearLayout>
+            <TextView
+                android:id="@+id/tvAppHeading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="StepVoice"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#111111"
+                android:layout_marginBottom="40dp" />
 
-    <!-- Screen 2: Active Walk (hidden initially) -->
+            <TextView
+                android:id="@+id/tvTodaySteps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="72sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="steps walked today"
+                android:textSize="16sp"
+                android:textColor="#666666"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- SETTINGS PAGE: Interval config + Turn off notifications -->
+        <LinearLayout
+            android:id="@+id/pageSettings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Settings"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#111111"
+                android:layout_marginBottom="28dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Announce every (steps)"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/etInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="e.g. 500"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/btnSaveInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Save Interval"
+                android:layout_marginBottom="32dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginBottom="24dp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchNotifications"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Voice notifications &amp; tracking"
+                android:textSize="16sp"
+                android:checked="true" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Turn off to stop counting and silence notifications."
+                android:textSize="13sp"
+                android:textColor="#777777"
+                android:layout_marginTop="6dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="24dp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchHourlyReminder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hourly time reminder (7 AM - 9 PM, Marathi)"
+                android:textSize="16sp"
+                android:checked="true" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Speaks the hour every o'clock from 7 AM to 9 PM. Turns off automatically if main notifications are off."
+                android:textSize="13sp"
+                android:textColor="#777777"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bottom Menu Bar -->
     <LinearLayout
-        android:id="@+id/layoutRunning"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Today's Total Steps"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/tvTodaySteps"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="0"
-            android:textSize="48sp"
-            android:textStyle="bold" />
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="#FFFFFF"
+        android:elevation="8dp">
 
         <Button
-            android:id="@+id/btnStop"
-            android:layout_width="240dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="Turn Off Notifications" />
-    </LinearLayout>
+            android:id="@+id/btnMenuHome"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Home"
+            android:textColor="#1976D2" />
 
+        <Button
+            android:id="@+id/btnMenuSettings"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Settings"
+            android:textColor="#666666" />
+    </LinearLayout>
 </LinearLayout>
