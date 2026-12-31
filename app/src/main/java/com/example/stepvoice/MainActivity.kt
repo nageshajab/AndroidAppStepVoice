@@ -18,6 +18,8 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.switchmaterial.SwitchMaterial
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -60,6 +62,18 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        val bottomMenuBar = findViewById<LinearLayout>(R.id.bottomMenuBar)
+        val baseBottomPadding = bottomMenuBar.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(bottomMenuBar) { view, insets ->
+            val navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            view.setPadding(
+                view.paddingLeft,
+                view.paddingTop,
+                view.paddingRight,
+                baseBottomPadding + navBars.bottom
+            )
+            insets
+        }
 
         pageHome = findViewById(R.id.pageHome)
         pageSettings = findViewById(R.id.pageSettings)
